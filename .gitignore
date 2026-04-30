@@ -1,0 +1,21 @@
+# environments
+venv/
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# local/colab temp
+.tmp.driveupload/
+.ipynb_checkpoints/
+
+# data & results (DO NOT VERSION)
+outputs/
+*.csv
+*.png
+*.txt
+
+# misc
+.DS_Store
+

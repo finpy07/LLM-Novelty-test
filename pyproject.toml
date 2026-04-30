@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novelty-experiment"
+version = "0.1.0"
+description = "Run novelty experiments for language models and compare outputs."
+requires-python = ">=3.10"
+dependencies = [
+  "transformers>=4.41,<5",
+  "torch>=2.2,<3",
+  "sentence-transformers>=3.0,<4",
+  "numpy>=1.26,<3",
+  "matplotlib>=3.8,<4",
+]
+
+[project.scripts]
+novelty-experiment = "novelty_experiment.cli:main"
+
+[tool.setuptools]
+packages = ["novelty_experiment"]

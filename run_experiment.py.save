@@ -1,0 +1,47 @@
+
+
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from sentence_transformers import SentenceTransformer
+import torch
+import numpy as np
+
+# Load model
+model_name = "gpt2"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name)
+
+# Load embedder
+embedder = SentenceTransformer("all-MiniLM-L6-v2")
+
+def cosine(a, b):
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+def novelty_score(current, history):
+    if not history:
+        return 1.0
+    sims = [cosine(current, h) for h in history]
+    return 1 - max(sims)
+
+context = "Describe a futuristic city in detail."
+history_embeddings = []
+
+for step in range(10):
+    inputs = tokenizer(context, return_tensors="pt")
+
+    outputs = model.generate(
+        **inputs,
+        do_sample=True,
+        temperature=0.7,
+        max_new_tokens=50
+    )
+
+    text = tokenizer.decode(outputs[0], skip_special_tokens=True)
+
+    emb = embedder.encode(text)
+    novelty = novelty_score(emb, history_embeddings)
+
+    history_embeddings.append(emb)
+    context += " " + text
+
+    print(f"Step {step} | Novelty: {novelty:.4f}")
+
